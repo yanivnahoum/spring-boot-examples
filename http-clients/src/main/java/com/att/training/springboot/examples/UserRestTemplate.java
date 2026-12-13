@@ -3,6 +3,7 @@ package com.att.training.springboot.examples;
 import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.web.client.RestTemplate;
 
+@SuppressWarnings("removal")
 public class UserRestTemplate {
     private final RestTemplate restTemplate;
 
