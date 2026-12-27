@@ -13,6 +13,11 @@ import java.util.Set;
 @Repository
 @RequiredArgsConstructor
 public class UserDao {
+    private static final String UPDATE_USERS = """
+            UPDATE users
+            SET name = :name, email = :email
+            WHERE id = :id
+            """;
     private final JdbcClient jdbcClient;
 
     public int count() {
@@ -66,11 +71,7 @@ public class UserDao {
     }
 
     public void update(User user) {
-        jdbcClient.sql("""
-                        UPDATE users
-                        SET name = :name, email = :email
-                        WHERE id = :id
-                        """)
+        jdbcClient.sql(UPDATE_USERS)
                 .param("name", user.name())
                 .param("email", user.email())
                 .param("id", user.id())
@@ -78,12 +79,15 @@ public class UserDao {
     }
 
     public void updateWithDtoAsParamSource(User user) {
-        jdbcClient.sql("""
-                        UPDATE users
-                        SET name = :name, email = :email
-                        WHERE id = :id
-                        """)
+        jdbcClient.sql(UPDATE_USERS)
                 .paramSource(user)
+                .update();
+    }
+
+    public int[] updateBatch(List<User> users) {
+        return jdbcClient.sql(UPDATE_USERS)
+                .batch()
+                .entries(users)
                 .update();
     }
 
