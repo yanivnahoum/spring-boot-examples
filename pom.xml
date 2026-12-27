@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -23,14 +23,14 @@
             -Xshare:off
         </argLine>
         <flatten-maven-plugin.version>1.10.1</flatten-maven-plugin.version>
-        <spring-cloud.version>2026.0.0</spring-cloud.version>
-        <spring-cloud-azure-dependencies.version>7.5.0</spring-cloud-azure-dependencies.version>
-        <spring-ai.version>2.1.0</spring-ai.version>
+        <spring-cloud.version>2026.0.1</spring-cloud.version>
+        <spring-cloud-azure-dependencies.version>7.6.0</spring-cloud-azure-dependencies.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
         <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
         <mockwebserver.version>5.5.1</mockwebserver.version>
         <redisson.version>4.9.0</redisson.version>
         <datasource-decorator.version>2.1.0</datasource-decorator.version>
-        <wiremock-spring-boot.version>4.4.3</wiremock-spring-boot.version>
+        <wiremock-spring-boot.version>4.4.5</wiremock-spring-boot.version>
         <lz4-java.version>1.11.4</lz4-java.version>
         <snappy-java.version>1.1.10.9</snappy-java.version>
     </properties>
